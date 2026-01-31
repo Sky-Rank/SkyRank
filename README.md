@@ -4,7 +4,7 @@
 
 ## What is SkyRank?
 
-SkyRank is a leaderboard application powered by the <a src="https://wiki.newsky.app/en/airline/airline-api">Newsky API</a>. It aggregates data from Newsky to create dynamic and engaging leaderboards. It's designed to allow you to track your progress and compare yourself against other pilots.
+SkyRank is a leaderboard application powered by the <a href="https://wiki.newsky.app/en/airline/airline-api">Newsky API</a>. It aggregates data from Newsky to create dynamic and engaging leaderboards. It's designed to allow you to track your progress and compare yourself against other pilots.
 
 <p align="center">
   <img src="https://github.com/JoanaAlice99/SkyRank/blob/main/src/lib/assets/demo3.png" alt="demo"/>
