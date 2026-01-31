@@ -37,7 +37,9 @@
 		<p>
 			<b>Existing Newsky Account</b>: You must have an existing Newsky account to use SkyRank. If
 			you don't have one, you can create one at
-			<a href="https://newsky.app/pilot/register">Newsky</a>.
+			<a href="https://newsky.app/pilot/register" target="_blank" rel="noopener noreferrer"
+				>Newsky</a
+			>.
 		</p>
 
 		<br />
@@ -50,10 +52,30 @@
 		<br />
 		<h2>5. Credits</h2>
 		<p>
-			SkyRank is developed and maintained by <a
-				href="https://newsky.app/pilot/6973f9663dc76275ba67ddc1">Joana Alice</a
+			SkyRank initially developed by <a
+				href="https://newsky.app/pilot/6973f9663dc76275ba67ddc1"
+				target="_blank"
+				rel="noopener noreferrer">Joana Alice</a
+			>
+			and mantained by it's
+			<a href="https://github.com/JoanaAlice99/SkyRank" target="_blank" rel="noopener noreferrer"
+				>Community</a
 			>. It uses the Newsky API developed by
-			<a href="https://newsky.app/pilot/61c4b5d707a358dcebc3c97e">Robson Mi</a>.
+			<a
+				href="https://newsky.app/pilot/61c4b5d707a358dcebc3c97e"
+				target="_blank"
+				rel="noopener noreferrer">Robson Mi</a
+			>.
+		</p>
+
+		<br />
+		<h2>6. Support</h2>
+		<p>
+			This project is open source and free to use. Donations help sustain development. <a
+				href="https://buymeacoffee.com/skyrank"
+				target="_blank"
+				rel="noopener noreferrer">Buy a coffee</a
+			>
 		</p>
 	</div>
 </div>

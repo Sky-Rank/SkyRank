@@ -3,6 +3,7 @@
 	import back from '$lib/assets/back.svg';
 	import help from '$lib/assets/help.svg';
 	import logout from '$lib/assets/logout.svg';
+	import github from '$lib/assets/github.svg';
 </script>
 
 <div class="box">
@@ -13,11 +14,14 @@
 	</div>
 	<div class="logo">
 		<Skyrank size={1} />
-		<p>Powered By Newsky</p>
+		<p class="muted-text">Powered By Newsky</p>
 	</div>
 	<div class="group-img">
 		<a href="/help">
 			<img src={help} alt="help" />
+		</a>
+		<a href="https://github.com/JoanaAlice99/SkyRank" target="_blank" rel="noopener noreferrer">
+			<img src={github} alt="help" />
 		</a>
 		<form method="POST">
 			<button formaction="?/logout">
@@ -42,6 +46,7 @@
 
 		.logo {
 			display: flex;
+			align-items: center;
 
 			p {
 				margin-left: 10px;

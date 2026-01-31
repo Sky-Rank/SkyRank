@@ -9,7 +9,7 @@
 	<div></div>
 	<div class="logo">
 		<Skyrank size={1} />
-		<p>Powered By Newsky</p>
+		<p class="muted-text">Powered By Newsky</p>
 	</div>
 	<div>
 		<a href="/login">

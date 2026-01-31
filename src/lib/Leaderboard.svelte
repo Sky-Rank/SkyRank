@@ -1,8 +1,8 @@
 <script>
 	let { data } = $props();
 
-	let podium = data.slice(0, 3);
-	let nonPodium = data.slice(3);
+	let podium = $derived(data.slice(0, 3));
+	let nonPodium = $derived(data.slice(3));
 </script>
 
 {#if podium.length < 3}

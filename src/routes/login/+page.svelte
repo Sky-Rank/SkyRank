@@ -6,7 +6,10 @@
 <title>Login</title>
 
 <div class="box">
-	<Skyrank size={false} />
+	<div class="logo">
+		<Skyrank size={false} />
+		<p class="muted-text">Powered By Newsky</p>
+	</div>
 
 	<br /><br /><br /><br />
 
@@ -59,6 +62,16 @@
 					color: #2fa4e7;
 					cursor: pointer;
 				}
+			}
+		}
+
+		.logo {
+			display: flex;
+			align-items: center;
+
+			p {
+				margin-left: 10px;
+				font-size: 14px;
 			}
 		}
 	}
