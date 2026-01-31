@@ -1,0 +1,113 @@
+:root {
+  font-family: Inter, sans-serif;
+  font-feature-settings: 'liga' 1, 'calt' 1;
+  line-height: 1;
+  font-weight: 400;
+  font-size: 16px;
+
+  color: #e6ecf5;
+  background-color: #0b1220;
+
+  overflow: scroll;
+  scrollbar-color: #e6ecf5 transparent;
+  scrollbar-width: thin;
+}
+
+@supports (font-variation-settings: normal) {
+  :root { font-family: InterVariable, sans-serif; }
+}
+
+a { 
+  color: inherit; 
+}
+a:link {
+  text-decoration: none;
+}
+a:visited {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: none;
+}
+a:active {
+  text-decoration: none;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+}
+h2 {
+  font-size: 24px;
+  font-weight: 600;
+}
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+h4 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.primary-text {
+  font-size: 16px;
+  font-weight: 400;
+  color: #e6ecf5;
+}
+.secondary-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: #a8b3cf;
+}
+.muted-text {
+  font-size: 12px;
+  font-weight: 400;
+  color: #7d89a8;
+}
+.justify-text {
+  text-align: justify;
+}
+
+input {
+  background-color: #0f172a;
+  color: #7d89a8;
+  min-height: 50px;
+  min-width: 235px;
+  border: 0;
+  border-radius: 5px;
+  padding-left: 15px;
+  font-size: 16px;
+  font-weight: 400;
+  transition: 0.25s;
+}
+input::placeholder {
+  font-size: 16px;
+  font-weight: 400;
+  color: #7d89a8;
+}
+input:focus {
+  outline: 1px solid #4dbbff;
+}
+
+button {
+  border-radius: 5px;
+  padding: 0.6em 1.2em;
+  font-size: 18px;
+  font-weight: 600;
+  color: #4dbbff;
+  background-color: #0f172a;
+  cursor: pointer;
+  border: 0;
+  width: 252px;
+  height: 50px;
+  transition: 0.25s;
+}
+button:hover {
+  color: #e6ecf5;
+  background-color: #2fa4e7;
+}

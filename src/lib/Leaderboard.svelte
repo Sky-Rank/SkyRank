@@ -1,0 +1,180 @@
+<script>
+	let { data } = $props();
+
+	let podium = data.slice(0, 3);
+	let nonPodium = data.slice(3);
+</script>
+
+{#if podium.length < 3}
+	<div class="podiumBox">
+		<div>
+			<h4>Currently Unavailable</h4>
+			<p class="muted-text">
+				Come back later once there's more pilots on the leaderboard. Minimum 3.
+			</p>
+		</div>
+	</div>
+{:else}
+	<div class="podiumBox">
+		<a
+			href={`https://newsky.app/pilot/${podium[1].pilotId}`}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			<div class="item second">
+				<div class="playerPodium">
+					<h2>2nd</h2>
+					<img src={`https://newsky.app/api/pilot/avatar/${podium[1].pilotAvatar}`} alt="" />
+					<h4>{podium[1].pilotFullName}</h4>
+					<h4>{podium[1].metric}</h4>
+				</div>
+			</div>
+		</a>
+
+		<a
+			href={`https://newsky.app/pilot/${podium[0].pilotId}`}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			<div class="item first">
+				<div class="playerPodium">
+					<h1>1st</h1>
+					<img src={`https://newsky.app/api/pilot/avatar/${podium[0].pilotAvatar}`} alt="" />
+					<h4>{podium[0].pilotFullName}</h4>
+					<h4>{podium[0].metric}</h4>
+				</div>
+			</div>
+		</a>
+
+		<a
+			href={`https://newsky.app/pilot/${podium[2].pilotId}`}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			<div class="item third">
+				<div class="playerPodium">
+					<h3>3rd</h3>
+					<img src={`https://newsky.app/api/pilot/avatar/${podium[2].pilotAvatar}`} alt="" />
+					<h4>{podium[2].pilotFullName}</h4>
+					<h4>{podium[2].metric}</h4>
+				</div>
+			</div>
+		</a>
+	</div>
+
+	<br /><br />
+
+	<div class="nonPodiumBox">
+		{#each nonPodium as item, index}
+			<a
+				href={`https://newsky.app/pilot/${item.pilotId}`}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				<div class="nonPodiumBox-item">
+					<div><h4>#{index + 4}</h4></div>
+					<div class="nonPodiumBox-item-player">
+						<img
+							src={`https://newsky.app/api/pilot/avatar/${item.pilotAvatar}`}
+							alt="Pilot Avatar"
+						/>
+						<div><h4>{item.pilotFullName}</h4></div>
+					</div>
+					<div><h4>{item.metric}</h4></div>
+				</div>
+			</a>
+		{/each}
+	</div>
+{/if}
+
+<style>
+	.podiumBox {
+		display: flex;
+		justify-content: space-evenly;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: flex-end;
+	}
+	.item {
+		background-color: blueviolet;
+		width: 225px;
+		border-radius: 5px;
+		transition: 0.25s;
+	}
+	.item:hover {
+		cursor: pointer;
+		transform: scale(1.05);
+	}
+	.first {
+		background-color: #2e2d11;
+		height: 325px;
+	}
+	.second {
+		background-color: #2e2e2e;
+		height: 300px;
+	}
+	.third {
+		background-color: #2e2511;
+		height: 275px;
+	}
+
+	.playerPodium {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: space-evenly;
+
+		width: 100%;
+		height: 100%;
+
+		img {
+			border-radius: 100%;
+			height: 90px;
+		}
+	}
+
+	.nonPodiumBox {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		a {
+			width: 63%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+	}
+	.nonPodiumBox-item {
+		display: flex;
+		background-color: #111a2e;
+		border-radius: 5px;
+		height: 80px;
+		max-width: 600px;
+		min-width: 350px;
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 20px;
+		padding-left: 30px;
+		padding-right: 30px;
+		width: 100%;
+		transition: 0.25s;
+	}
+	.nonPodiumBox-item:hover {
+		cursor: pointer;
+		transform: scale(1.05);
+	}
+	.nonPodiumBox-item-player {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		align-items: center;
+
+		img {
+			border-radius: 100%;
+			width: 50px;
+			margin-right: 15px;
+		}
+	}
+</style>
