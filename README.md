@@ -52,4 +52,4 @@ npm run build
 ```
 
 ## Support
-This project is open source and free to use. Donations help sustain development. <a src="https://buymeacoffee.com/skyrank">Buy a coffee</a>
+This project is open source and free to use. Donations help sustain development. <a href="https://buymeacoffee.com/skyrank">Buy a coffee</a>
