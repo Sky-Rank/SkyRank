@@ -116,7 +116,6 @@ export function extractFlightsData(flights: Result[]): ExtractFlightsResult {
 
 	output.vaMetrics[2].metric = Number((output.vaMetrics[2].metric / 60).toFixed(1));
 
-	//Output will have 3 List items with same values but on different order
 	return output;
 }
 
@@ -201,6 +200,11 @@ export async function getMonthlyFlights(vaId: String, cookies: Cookies): Promise
 	}
 }
 
+/**
+ * Confirms if ISO Date given is from today or not
+ * @param isoDate
+ * @returns Boolean
+ */
 export function isToday(isoDate: string): Boolean {
 	const date = new Date(isoDate);
 	const now = new Date();
@@ -212,6 +216,12 @@ export function isToday(isoDate: string): Boolean {
 	);
 }
 
+/**
+ * Builds a PilotMetric[] out of a PilotStat[] and MetricKey given
+ * @param list
+ * @param stat
+ * @returns PilotMetric[]
+ */
 export function toPilotMetric(list: PilotStat[], stat: MetricKey): PilotMetric[] {
 	return list.map(({ pilotId, pilotFullName, pilotAvatar, [stat]: metric }) => ({
 		pilotId,

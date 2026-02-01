@@ -1,8 +1,43 @@
-<script>
+<script lang="ts">
 	let { data } = $props();
 
 	let podium = $derived(data.slice(0, 3));
 	let nonPodium = $derived(data.slice(3));
+
+	// Infinite Scroll
+	let visibleCount = $state(7);
+	const STEP = 1;
+
+	function loadMore() {
+		if (visibleCount < nonPodium.length) {
+			visibleCount += STEP;
+		}
+	}
+
+	let sentinel = $state<HTMLDivElement | null>(null);
+	let observer: IntersectionObserver | null = null;
+
+	$effect(() => {
+		if (!sentinel) return;
+
+		observer?.disconnect();
+
+		observer = new IntersectionObserver(
+			([entry]) => {
+				if (entry.isIntersecting) {
+					loadMore();
+				}
+			},
+			{
+				rootMargin: '200px'
+			}
+		);
+
+		observer.observe(sentinel);
+
+		// cleanup when effect re-runs or component unmounts
+		return () => observer?.disconnect();
+	});
 </script>
 
 {#if podium.length < 3}
@@ -65,7 +100,7 @@
 	<br /><br />
 
 	<div class="nonPodiumBox">
-		{#each nonPodium as item, index}
+		{#each nonPodium.slice(0, visibleCount) as item, index}
 			<a
 				href={`https://newsky.app/pilot/${item.pilotId}`}
 				target="_blank"
@@ -84,6 +119,13 @@
 				</div>
 			</a>
 		{/each}
+
+		<!-- Sentinel -->
+		<div bind:this={sentinel}></div>
+
+		{#if visibleCount < nonPodium.length}
+			<p>Loading more…</p>
+		{/if}
 	</div>
 {/if}
 
