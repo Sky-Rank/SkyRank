@@ -4,7 +4,7 @@
 	let podium = $derived(data.slice(0, 3));
 	let nonPodium = $derived(data.slice(3));
 
-	// Infinite Scroll
+	// Infinite Scroll - To not over render the list to DOM. Renders list as the user scrolls
 	let visibleCount = $state(7);
 	const STEP = 1;
 
@@ -124,7 +124,7 @@
 		<div bind:this={sentinel}></div>
 
 		{#if visibleCount < nonPodium.length}
-			<p>Loading more…</p>
+			<p class="muted-text">Loading more…</p>
 		{/if}
 	</div>
 {/if}
