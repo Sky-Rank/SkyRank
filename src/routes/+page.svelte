@@ -1,6 +1,10 @@
-<script>
+<script lang="ts">
+	import { SKYRANK } from '$lib/utils/constants';
 	import Skyrank from '$lib/Skyrank.svelte';
 	import demo from '$lib/assets/demo.png';
+	import discord from '$lib/assets/discord.svg';
+	import github from '$lib/assets/github.svg';
+	import patreon from '$lib/assets/patreon.svg';
 </script>
 
 <title>Home</title>
@@ -95,9 +99,50 @@
 			</a>
 		</div>
 	</div>
+
+	<div class="footer">
+		<a href={SKYRANK.COMMUNITY.DISCORD} target="_blank" rel="noopener noreferrer">
+			<div class="footer-item">
+				<img src={discord} alt="discord logo" />
+			</div>
+		</a>
+		<a href={SKYRANK.COMMUNITY.GITHUB} target="_blank" rel="noopener noreferrer">
+			<div class="footer-item">
+				<img src={github} alt="github logo" />
+			</div>
+		</a>
+		<a href={SKYRANK.COMMUNITY.PATREON} target="_blank" rel="noopener noreferrer">
+			<div class="footer-item">
+				<img src={patreon} alt="patreon logo" />
+			</div>
+		</a>
+	</div>
 </div>
 
 <style>
+	.footer {
+		display: flex;
+		width: 100%;
+		height: 200px;
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: space-evenly;
+		align-items: center;
+
+		img {
+			height: 40px;
+			filter: brightness(0) saturate(100%) invert(93%) sepia(2%) saturate(1822%) hue-rotate(190deg)
+				brightness(103%) contrast(92%);
+			transition: 0.2s;
+		}
+
+		img:hover {
+			filter: brightness(0) saturate(100%) invert(58%) sepia(38%) saturate(870%) hue-rotate(160deg)
+				brightness(91%) contrast(99%);
+			cursor: pointer;
+		}
+	}
+
 	.menu {
 		display: flex;
 		background-color: #111a2e;

@@ -24,37 +24,16 @@ SkyRank is a leaderboard application powered by the <a href="https://wiki.newsky
 
 <b>Existing Newsky Account</b>: You must have an existing Newsky account to use SkyRank. If you don't have one, you can create one at <a href="https://newsky.app/pilot/register">Newsky</a>.
 
-## SkyRank Features
+## Features
 
 SkyRank features monthly leaderboards (Most Flights Flown, Most Distance Flown, Most Hours Flown) for each Virtual Airliner you're in.
 
 ## Credits
 
-SkyRank initially developed by <a href="https://newsky.app/pilot/6973f9663dc76275ba67ddc1">Joana Alice</a> and mantained by it's community. It uses the Newsky API developed by <a href="https://newsky.app/pilot/61c4b5d707a358dcebc3c97e">Robson Mi</a>.
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run build-db
-```
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
+SkyRank initially developed by <a href="https://newsky.app/pilot/6973f9663dc76275ba67ddc1">Joana Alice</a> and mantained by it's Community❤️. It uses the Newsky API developed by <a href="https://newsky.app/pilot/61c4b5d707a358dcebc3c97e">Robson Mi</a>.
 
 ## Support
 
-This project is open source and free to use. Donations help sustain development. <a href="https://buymeacoffee.com/skyrank">Buy a coffee</a>
+Collaborate with SkyRank. Feel free to read the CONTRIBUTING.md
+
+This project is open source and free to use. Donations help sustain development. Feel free to take a look a our <a href="https://www.patreon.com/cw/SkyRank">Patreon</a>.
