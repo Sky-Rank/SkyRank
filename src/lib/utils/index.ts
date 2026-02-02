@@ -1,6 +1,7 @@
 import Database from 'better-sqlite3';
 import { redirect, type Cookies } from '@sveltejs/kit';
 import type { Root, Result } from '../../types';
+import { API } from '$lib/utils/constants';
 
 type VaFlightRequests = {
 	id: string;
@@ -144,18 +145,21 @@ export async function getMonthlyFlights(vaId: String, cookies: Cookies): Promise
 			Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0, 23, 59, 59, 999)
 		);
 
-		const res = await fetch(`https://newsky.app/api/airline/${vaId}/flights/bydate`, {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-				Cookie: `sid=${cookies.get('sid')}`
-			},
-			body: JSON.stringify({
-				start: firstDay.toISOString(),
-				end: lastDay.toISOString(),
-				includeDeleted: false
-			})
-		});
+		const res = await fetch(
+			API.DOMAIN + API.ENPOINT.AIRLINE.BYDATE.START + vaId + API.ENPOINT.AIRLINE.BYDATE.END,
+			{
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+					Cookie: `sid=${cookies.get('sid')}`
+				},
+				body: JSON.stringify({
+					start: firstDay.toISOString(),
+					end: lastDay.toISOString(),
+					includeDeleted: false
+				})
+			}
+		);
 
 		if (res.status == 200) {
 			let responseBody = await res.json();

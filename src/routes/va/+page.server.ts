@@ -1,7 +1,8 @@
 import { redirect } from '@sveltejs/kit';
+import { API } from '$lib/utils/constants';
 
 export async function load({ cookies }) {
-	const res = await fetch('https://newsky.app/api/airline/my', {
+	const res = await fetch(API.DOMAIN + API.ENPOINT.AIRLINE.MY, {
 		method: 'GET',
 		headers: {
 			'Content-Type': 'application/json',

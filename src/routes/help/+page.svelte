@@ -1,3 +1,7 @@
+<script lang="ts">
+	import { API, SKYRANK } from '$lib/utils/constants';
+</script>
+
 <title>More Information & Help</title>
 
 <div class="box">
@@ -37,7 +41,7 @@
 		<p>
 			<b>Existing Newsky Account</b>: You must have an existing Newsky account to use SkyRank. If
 			you don't have one, you can create one at
-			<a href="https://newsky.app/pilot/register" target="_blank" rel="noopener noreferrer"
+			<a href={API.DOMAIN + API.ENPOINT.PILOT.REGISTER} target="_blank" rel="noopener noreferrer"
 				>Newsky</a
 			>.
 		</p>
@@ -53,16 +57,15 @@
 		<h2>5. Credits</h2>
 		<p>
 			SkyRank initially developed by <a
-				href="https://newsky.app/pilot/6973f9663dc76275ba67ddc1"
+				href={`${API.DOMAIN + API.ENPOINT.PILOT.PILOT}6973f9663dc76275ba67ddc1`}
 				target="_blank"
 				rel="noopener noreferrer">Joana Alice</a
 			>
 			and mantained by it's
-			<a href="https://github.com/JoanaAlice99/SkyRank" target="_blank" rel="noopener noreferrer"
-				>Community</a
-			>. It uses the Newsky API developed by
+			<a href={SKYRANK.COMMUNITY.GITHUB} target="_blank" rel="noopener noreferrer">Community</a>. It
+			uses the Newsky API developed by
 			<a
-				href="https://newsky.app/pilot/61c4b5d707a358dcebc3c97e"
+				href={`${API.DOMAIN + API.ENPOINT.PILOT.PILOT}61c4b5d707a358dcebc3c97e`}
 				target="_blank"
 				rel="noopener noreferrer">Robson Mi</a
 			>.
@@ -71,11 +74,10 @@
 		<br />
 		<h2>6. Support</h2>
 		<p>
-			This project is open source and free to use. Donations help sustain development. <a
-				href="https://buymeacoffee.com/skyrank"
-				target="_blank"
-				rel="noopener noreferrer">Buy a coffee</a
-			>
+			This project is open source and free to use. Donations help sustain development. Take a look
+			at our <a href={SKYRANK.COMMUNITY.PATREON} target="_blank" rel="noopener noreferrer"
+				>Patreon</a
+			>.
 		</p>
 	</div>
 </div>

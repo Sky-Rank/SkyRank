@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { API } from '$lib/utils/constants';
+
 	let { data } = $props();
 
 	let podium = $derived(data.slice(0, 3));
@@ -6,7 +8,7 @@
 
 	// Infinite Scroll - To not over render the list to DOM. Renders list as the user scrolls
 	let visibleCount = $state(7);
-	const STEP = 1;
+	const STEP = 10;
 
 	function loadMore() {
 		if (visibleCount < nonPodium.length) {
@@ -52,14 +54,18 @@
 {:else}
 	<div class="podiumBox">
 		<a
-			href={`https://newsky.app/pilot/${podium[1].pilotId}`}
+			href={API.DOMAIN + API.ENPOINT.PILOT.PILOT + podium[1].pilotId}
 			target="_blank"
 			rel="noopener noreferrer"
 		>
 			<div class="item second">
 				<div class="playerPodium">
 					<h2>2nd</h2>
-					<img src={`https://newsky.app/api/pilot/avatar/${podium[1].pilotAvatar}`} alt="" />
+
+					<img
+						src={API.DOMAIN + API.ENPOINT.PILOT.AVATAR + podium[1].pilotAvatar}
+						alt="Pilot Avatar"
+					/>
 					<h4>{podium[1].pilotFullName}</h4>
 					<h4>{podium[1].metric}</h4>
 				</div>
@@ -67,14 +73,17 @@
 		</a>
 
 		<a
-			href={`https://newsky.app/pilot/${podium[0].pilotId}`}
+			href={API.DOMAIN + API.ENPOINT.PILOT.PILOT + podium[0].pilotId}
 			target="_blank"
 			rel="noopener noreferrer"
 		>
 			<div class="item first">
 				<div class="playerPodium">
 					<h1>1st</h1>
-					<img src={`https://newsky.app/api/pilot/avatar/${podium[0].pilotAvatar}`} alt="" />
+					<img
+						src={API.DOMAIN + API.ENPOINT.PILOT.AVATAR + podium[0].pilotAvatar}
+						alt="Pilot Avatar"
+					/>
 					<h4>{podium[0].pilotFullName}</h4>
 					<h4>{podium[0].metric}</h4>
 				</div>
@@ -82,14 +91,17 @@
 		</a>
 
 		<a
-			href={`https://newsky.app/pilot/${podium[2].pilotId}`}
+			href={API.DOMAIN + API.ENPOINT.PILOT.PILOT + podium[2].pilotId}
 			target="_blank"
 			rel="noopener noreferrer"
 		>
 			<div class="item third">
 				<div class="playerPodium">
 					<h3>3rd</h3>
-					<img src={`https://newsky.app/api/pilot/avatar/${podium[2].pilotAvatar}`} alt="" />
+					<img
+						src={API.DOMAIN + API.ENPOINT.PILOT.AVATAR + podium[2].pilotAvatar}
+						alt="Pilot Avatar"
+					/>
 					<h4>{podium[2].pilotFullName}</h4>
 					<h4>{podium[2].metric}</h4>
 				</div>
@@ -102,7 +114,7 @@
 	<div class="nonPodiumBox">
 		{#each nonPodium.slice(0, visibleCount) as item, index}
 			<a
-				href={`https://newsky.app/pilot/${item.pilotId}`}
+				href={API.DOMAIN + API.ENPOINT.PILOT.PILOT + item.pilotId}
 				target="_blank"
 				rel="noopener noreferrer"
 			>
@@ -110,7 +122,7 @@
 					<div><h4>#{index + 4}</h4></div>
 					<div class="nonPodiumBox-item-player">
 						<img
-							src={`https://newsky.app/api/pilot/avatar/${item.pilotAvatar}`}
+							src={API.DOMAIN + API.ENPOINT.PILOT.AVATAR + item.pilotAvatar}
 							alt="Pilot Avatar"
 						/>
 						<div><h4>{item.pilotFullName}</h4></div>

@@ -1,6 +1,7 @@
 import * as cookie from 'cookie';
 import type { Actions } from './$types';
-import { fail, redirect } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
+import { API } from '$lib/utils/constants';
 
 export function load({ cookies }) {
 	if (cookies.get('sid')) {
@@ -15,7 +16,7 @@ export const actions = {
 		const email = formData.get('email');
 		const password = formData.get('password');
 
-		const res = await fetch('https://newsky.app/api/pilot/login', {
+		const res = await fetch(API.DOMAIN + API.ENPOINT.PILOT.LOGIN, {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json'

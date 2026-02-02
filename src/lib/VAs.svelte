@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { API } from '$lib/utils/constants';
+
 	let { vas } = $props();
 
 	function vaSelected(vaFullName: string) {
@@ -11,11 +13,11 @@
 		<a href={'/app/stats/' + va._id}>
 			<button onclick={() => vaSelected(va.fullname)}>
 				<div
-					style={`background-image: url('https://newsky.app/api/airline/banner/${va.banner}'); 
+					style={`background-image: url('${API.DOMAIN + API.ENPOINT.AIRLINE.BANNER + va.banner}'); 
       background-color: rgba(100, 100, 100, 0.25); background-blend-mode: lighten;`}
 					class="item"
 				>
-					<img src={`https://newsky.app/api/airline/logo/${va.logo}`} alt="va logo" />
+					<img src={API.DOMAIN + API.ENPOINT.AIRLINE.LOGO + va.logo} alt="va logo" />
 					{va.fullname}
 				</div>
 			</button>

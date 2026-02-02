@@ -1,5 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { getMonthlyFlights, extractFlightsData } from '$lib/utils/index.js';
+import { API } from '$lib/utils/constants';
 
 export async function load({ cookies, params }) {
 	if (cookies.get('sid')) {
@@ -22,7 +23,7 @@ export const actions = {
 	logout: async ({ cookies }) => {
 		let cookie = cookies.get('sid');
 		if (cookie) {
-			const res = await fetch('https://newsky.app/api/pilot/logout', {
+			const res = await fetch(API.DOMAIN + API.ENPOINT.PILOT.LOGOUT, {
 				method: 'GET',
 				headers: {
 					'Content-Type': 'application/json',

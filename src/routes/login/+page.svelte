@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { API, SKYRANK } from '$lib/utils/constants';
 	import Skyrank from '$lib/Skyrank.svelte';
 	import help from '$lib/assets/help.svg';
 </script>
@@ -29,7 +30,7 @@
 		<br />
 		<button>Login</button>
 		<br />
-		<a href="https://newsky.app/pilot/register" target="_blank" rel="noopener noreferrer">
+		<a href={API.DOMAIN + API.ENPOINT.PILOT.REGISTER} target="_blank" rel="noopener noreferrer">
 			<p class="muted-text">I don't have a Newsky account</p>
 		</a>
 	</form>
